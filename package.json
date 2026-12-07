@@ -23,7 +23,25 @@
     "eslint-plugin-jsx-a11y": {
       "eslint": "^10.8.0"
     },
-    "uuid": "^11.1.1"
+    "uuid": "^11.1.1",
+    "app-builder-lib": {
+      "tar": "^8.1.4",
+      "minimatch": "^11.0.10",
+      "@electron/asar": "^4.3.4"
+    },
+    "@electron/universal": {
+      "minimatch": "^11.0.10",
+      "@electron/asar": "^4.3.4"
+    },
+    "workbox-build": {
+      "glob": "^14.0.8"
+    },
+    "electron-winstaller": {
+      "@electron/asar": "^4.3.4"
+    },
+    "temp": {
+      "rimraf": "^6.1.4"
+    }
   },
   "allowScripts": {
     "esbuild@0.28.1": true,
