@@ -31,4 +31,11 @@ appImage:
 # The shell has no native modules and never needs a rebuild.
 npmRebuild: false
 # Manual updates by design (docs/desktop-appimage.md §6) — no
-# publish/update configuration belongs here.
+# publish/update configuration belongs here. Said explicitly rather
+# than left absent: with nothing configured, electron-builder guesses
+# a GitHub publisher from the repository, embeds an electron-updater
+# app-update.yml in the app, and writes latest-linux.yml beside the
+# artifact — and where it cannot detect a repository (this workspace
+# has no .git of its own), 26.18 dereferences the missing config and
+# fails the build after the AppImage is already written.
+publish: null

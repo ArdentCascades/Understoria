@@ -284,6 +284,29 @@ include breaking changes.
   时段, which belongs to shifts.
 
 ### Security
+- **Back to zero known vulnerabilities — 36 advisories cleared.** Ten
+  weeks of new disclosures had accumulated against the lockfile (one
+  critical, eleven high, twenty-three moderate, one low), enough to
+  fail the repository's own blocking audit gate on main. In-range
+  updates clear the ones that reach members and the running node:
+  react-router (XSS, prototype pollution, an open redirect and two
+  denial-of-service issues), fastify (an HTTP/2 crash and a header
+  validation bypass), undici, and the build chain behind them (vite,
+  sharp, cross-spawn's critical command injection, vitest, terser).
+  The desktop shell moves to Electron 44.12.1 for four Chromium-side
+  fixes. The remaining findings all sat in the AppImage packaging
+  toolchain, where upstream electron-builder still declares
+  vulnerable ranges and npm's only proposal was a two-major
+  downgrade; scoped overrides move just those packages forward
+  instead (tar 8, minimatch 11, glob 14, @electron/asar 4, rimraf
+  6), verified by a real packaging run whose packed app is
+  byte-identical to the one the old packer produced. The same run
+  surfaced a latent break in the newer electron-builder — with no
+  publisher configured it guessed one, and where it could not
+  detect a repository it failed after the AppImage was already
+  written — so the builder config now states the manual-updates
+  design outright (`publish: null`), which also stops an unused
+  electron-updater file being embedded in the app.
 - **Desktop shell on Electron 44** (Chromium 152, Node 24 runtime) —
   Chromium security content lands in the newest Electron major
   first, and the AppImage now carries it. The 44 breaking-changes
